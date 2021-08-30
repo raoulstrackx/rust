@@ -1,0 +1,10 @@
+#!/bin/bash -ex
+
+root="$(realpath "$(dirname "${BASH_SOURCE[0]}")")"
+pushd ${root}
+
+git submodule update --init --recursive
+
+./src/ci/docker/run.sh dist-x86_64-vme
+
+popd
