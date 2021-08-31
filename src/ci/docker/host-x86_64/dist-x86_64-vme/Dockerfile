@@ -44,6 +44,8 @@ ENV RUST_CONFIGURE_ARGS \
       --enable-sanitizers \
       --enable-profiler \
       --enable-lld \
+      --target=x86_64-unknown-linux-fortanixvme \
+      --set target.x86_64-unknown-linux-fortanixvme.crt-static=false \
       --set target.x86_64-unknown-linux-musl.crt-static=false \
       --set=llvm.download-ci-llvm=if-available \
       --set build.build-stage=1 \
@@ -55,7 +57,7 @@ ENV RUST_CONFIGURE_ARGS \
 #
 # See: https://github.com/rust-lang/rust/issues/34978
 # And: https://github.com/rust-lang/rust/issues/59411
-ENV CFLAGS_x86_64_unknown_linux_musl="-Wa,-mrelax-relocations=no -Wa,--compress-debug-sections=none \
+ENV CFLAGS_x86_64_unknown_linux_fortanixvme="-Wa,-mrelax-relocations=no -Wa,--compress-debug-sections=none \
     -Wl,--compress-debug-sections=none"
 
 # To run native tests replace `dist` below with `test`
