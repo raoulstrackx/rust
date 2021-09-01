@@ -470,7 +470,7 @@ pub mod guard {
         let page_size = os::page_size();
         PAGE_SIZE.store(page_size, Ordering::Relaxed);
 
-        if cfg!(all(target_os = "linux", not(target_env = "musl"))) {
+        if cfg!(all(target_os = "linux", not(any(target_env = "musl", target_env = "fortanixvme")))) {
             // Linux doesn't allocate the whole stack right away, and
             // the kernel has its own stack-guard mechanism to fault
             // when growing too close to an existing mapping.  If we map
@@ -484,7 +484,7 @@ pub mod guard {
             let stackaddr = get_stack_start_aligned()?;
             let stackaddr = stackaddr as usize;
             Some(stackaddr - page_size..stackaddr)
-        } else if cfg!(all(target_os = "linux", target_env = "musl")) {
+        } else if cfg!(all(target_os = "linux", any(target_env = "musl", target_env = "fortanixvme"))) {
             // For the main thread, the musl's pthread_attr_getstack
             // returns the current stack size, rather than maximum size
             // it can eventually grow to. It cannot be used to determine
@@ -563,7 +563,7 @@ pub mod guard {
             let mut guardsize = 0;
             assert_eq!(libc::pthread_attr_getguardsize(&attr, &mut guardsize), 0);
             if guardsize == 0 {
-                if cfg!(all(target_os = "linux", target_env = "musl")) {
+                if cfg!(all(target_os = "linux", any(target_env = "musl", target_env = "fortanixvme"))) {
                     // musl versions before 1.1.19 always reported guard
                     // size obtained from pthread_attr_get_np as zero.
                     // Use page size as a fallback.
@@ -579,7 +579,7 @@ pub mod guard {
             let stackaddr = stackaddr as usize;
             ret = if cfg!(any(target_os = "freebsd", target_os = "netbsd")) {
                 Some(stackaddr - guardsize..stackaddr)
-            } else if cfg!(all(target_os = "linux", target_env = "musl")) {
+            } else if cfg!(all(target_os = "linux", any(target_env = "musl", target_env = "fortanixvme"))) {
                 Some(stackaddr - guardsize..stackaddr)
             } else if cfg!(all(target_os = "linux", target_env = "gnu")) {
                 // glibc used to include the guard area within the stack, as noted in the BUGS

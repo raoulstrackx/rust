@@ -19,7 +19,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   gdb \
   patch \
   libssl-dev \
-  pkg-config
+  pkg-config \
+  strace
 
 WORKDIR /build/
 
@@ -32,6 +33,8 @@ COPY scripts/musl-toolchain.sh /build/
 RUN CFLAGS="-Wa,-mrelax-relocations=no -Wa,--compress-debug-sections=none -Wl,--compress-debug-sections=none" \
     CXXFLAGS="-Wa,-mrelax-relocations=no -Wa,--compress-debug-sections=none -Wl,--compress-debug-sections=none" \
     REPLACE_CC=1 bash musl-toolchain.sh x86_64 && rm -rf build
+
+#RUN cp -r /usr/local/x86_64-linux-musl/ /usr/local/x86_64-linux-fortanixvme/
 
 COPY scripts/sccache.sh /scripts/
 RUN sh /scripts/sccache.sh
@@ -49,6 +52,7 @@ ENV RUST_CONFIGURE_ARGS \
       --set target.x86_64-unknown-linux-musl.crt-static=false \
       --set=llvm.download-ci-llvm=if-available \
       --set build.build-stage=1 \
+      --set build.verbose=3\
       --build $HOSTS
 
 # Newer binutils broke things on some vms/distros (i.e., linking against

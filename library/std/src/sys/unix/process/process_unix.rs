@@ -20,6 +20,7 @@ use crate::sys::weak::syscall;
     target_os = "freebsd",
     all(target_os = "linux", target_env = "gnu"),
     all(target_os = "linux", target_env = "musl"),
+    all(target_os = "linux", target_env = "fortanixvme"),
 ))]
 use crate::sys::weak::weak;
 
@@ -373,6 +374,7 @@ impl Command {
         target_os = "freebsd",
         all(target_os = "linux", target_env = "gnu"),
         all(target_os = "linux", target_env = "musl"),
+        all(target_os = "linux", target_env = "fortanixvme"),
     )))]
     fn posix_spawn(
         &mut self,
@@ -389,6 +391,7 @@ impl Command {
         target_os = "freebsd",
         all(target_os = "linux", target_env = "gnu"),
         all(target_os = "linux", target_env = "musl"),
+        all(target_os = "linux", target_env = "fortanixvme"),
     ))]
     fn posix_spawn(
         &mut self,

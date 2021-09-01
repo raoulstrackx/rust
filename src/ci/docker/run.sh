@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -e
+set -ex
 
 export MSYS_NO_PATHCONV=1
 
@@ -229,6 +229,7 @@ else
   BASE_COMMIT=""
 fi
 
+echo "Running container: rust-ci with command: ${command}"
 docker \
   run \
   --workdir /checkout/obj \
