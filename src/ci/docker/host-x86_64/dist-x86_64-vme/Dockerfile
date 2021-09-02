@@ -52,8 +52,8 @@ ENV RUST_CONFIGURE_ARGS \
       --set target.x86_64-unknown-linux-musl.crt-static=false \
       --set=llvm.download-ci-llvm=if-available \
       --set build.build-stage=1 \
-      --set build.verbose=3\
       --build $HOSTS
+      #--set build.verbose=3\
 
 # Newer binutils broke things on some vms/distros (i.e., linking against
 # unknown relocs disabled by the following flag), so we need to go out of our
@@ -65,7 +65,7 @@ ENV CFLAGS_x86_64_unknown_linux_fortanixvme="-Wa,-mrelax-relocations=no -Wa,--co
     -Wl,--compress-debug-sections=none"
 
 # To run native tests replace `dist` below with `test`
-ENV SCRIPT python3 ../x.py build --build $HOSTS
+#ENV SCRIPT python3 ../x.py build --build $HOSTS
 ENV SCRIPT python3 ../x.py build --target x86_64-unknown-linux-fortanixvme 
 
 RUN sh curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh 

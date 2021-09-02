@@ -1318,6 +1318,7 @@ impl Build {
             return;
         }
         self.verbose_than(1, &format!("Copy {:?} to {:?}", src, dst));
+        println!("Copy {:?} to {:?}", src, dst);
         if src == dst {
             return;
         }
