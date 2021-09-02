@@ -69,6 +69,6 @@ ENV SCRIPT python3 ../x.py build --build $HOSTS
 ENV SCRIPT python3 ../x.py build --target x86_64-unknown-linux-fortanixvme 
 
 RUN sh curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh 
-RUN source /cargo/env
-RUN sh rustup toolchain link vme build/x86_64-unknown-linux-musl/stage1
+#RUN source /cargo/env
+#RUN sh rustup toolchain link vme build/x86_64-unknown-linux-musl/stage1
 
