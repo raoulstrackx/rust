@@ -187,7 +187,8 @@ fn copy_self_contained_objects(
     // to using gcc from a glibc-targeting toolchain for linking.
     // To do that we have to distribute musl startup objects as a part of Rust toolchain
     // and link with them manually in the self-contained mode.
-    if target.contains("musl") {
+    if target.contains("musl") ||
+        target.contains("x86_64-unknown-linux-fortanixvme") {
         let srcdir = builder.musl_libdir(target).unwrap_or_else(|| {
             panic!("Target {:?} does not have a \"musl-libdir\" key", target.triple)
         });
@@ -235,7 +236,7 @@ fn copy_self_contained_objects(
     }
 
     if target.contains("musl")
-        || target.contains("x86_64-fortanix-unknown-sgx")
+        || target.contains("x86_64-unknown-linux-fortanixvme")
         || builder.config.llvm_libunwind == LlvmLibunwind::InTree
             && (target.contains("linux") || target.contains("fuchsia"))
     {

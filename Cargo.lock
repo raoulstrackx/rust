@@ -1881,7 +1881,8 @@ checksum = "830d08ce1d1d941e6b30645f1a0eb5643013d835ce3779a5fc208261dbe10f55"
 [[package]]
 name = "libc"
 version = "0.2.101"
-source = "git+https://github.com/raoulstrackx/libc.git?branch=raoul/fortanixvme#a8d2fabd1a11a2c4fa483f3dcb178b3e22e86614"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3cb00336871be5ed2c8ed44b60ae9959dc5b9f08539422ed43f09e34ecaeba21"
 dependencies = [
  "rustc-std-workspace-core",
 ]
