@@ -7,8 +7,15 @@
 #git log -n2
 #git submodule update --init --recursive
 
-./src/ci/docker/run.sh dist-x86_64-vme
+./src/ci/docker/run.sh dist-x86_64-vme --dev
 
+# (within container)
+#cd /checkout/obj
+#curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+#source /cargo/env
 #rustup toolchain link vme build/x86_64-unknown-linux-musl/stage1
+#cd /tmp
+#cargo new app
+#cd app
 #cargo +vme run --target x86_64-unknown-linux-fortanixvme
 

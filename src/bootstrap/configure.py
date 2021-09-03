@@ -114,6 +114,8 @@ v("x86_64-linux-android-ndk", "target.x86_64-linux-android.android-ndk",
   "x86_64-linux-android NDK standalone path")
 v("musl-root", "target.x86_64-unknown-linux-musl.musl-root",
   "MUSL root installation directory (deprecated)")
+v("musl-root-fortanixvme", "target.x86_64-unknown-linux-fortanixvme.musl-root",
+  "x86_64-unknown-linux-musl install directory")
 v("musl-root-x86_64", "target.x86_64-unknown-linux-musl.musl-root",
   "x86_64-unknown-linux-musl install directory")
 v("musl-root-i586", "target.i586-unknown-linux-musl.musl-root",
