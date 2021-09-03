@@ -49,8 +49,8 @@ ENV RUST_CONFIGURE_ARGS \
       --enable-profiler \
       --enable-lld \
       --target=x86_64-unknown-linux-fortanixvme \
-      --set=target.x86_64-unknown-linux-fortanixvme.crt-static=false \
-      --set=target.x86_64-unknown-linux-musl.crt-static=false \
+      --set=target.x86_64-unknown-linux-fortanixvme.crt-static=true \
+      --set=target.x86_64-unknown-linux-musl.crt-static=true \
       --set=llvm.download-ci-llvm=if-available \
       --set=build.build-stage=1 \
       --set=rust.incremental=true \
@@ -70,7 +70,7 @@ ENV CFLAGS_x86_64_unknown_linux_fortanixvme="-Wa,-mrelax-relocations=no -Wa,--co
 #ENV SCRIPT python3 ../x.py build --build $HOSTS
 ENV SCRIPT python3 ../x.py build --target x86_64-unknown-linux-fortanixvme 
 
-RUN sh curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh 
+#RUN sh curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh 
 #RUN source /cargo/env
 #RUN sh rustup toolchain link vme build/x86_64-unknown-linux-musl/stage1
 
