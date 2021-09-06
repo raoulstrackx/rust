@@ -8,6 +8,7 @@
 #git submodule update --init --recursive
 
 ./src/ci/docker/run.sh dist-x86_64-vme --dev
+#/scripts/install-fortanixvme-toolchain.sh
 #(execute ${SCRIPT} within container)
 
 # (within container)
