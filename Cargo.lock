@@ -1253,11 +1253,12 @@ dependencies = [
 [[package]]
 name = "fortanix-vme-abi"
 version = "0.1.0"
+source = "git+https://github.com/fortanix/rust-sgx.git?branch=raoul/PLAT-182-VME_enclave_runner#59f89631105f8ff4fd8194be38ebb9a0be798e69"
 dependencies = [
  "compiler_builtins",
  "rustc-std-workspace-alloc",
  "rustc-std-workspace-core",
- "serde 1.0.131",
+ "serde 1.0.130",
 ]
 
 [[package]]
@@ -1433,22 +1434,10 @@ dependencies = [
 
 [[package]]
 name = "getrandom"
-version = "0.1.14"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7abc8dd8451921606d809ba32e95b6111925cd2906060d2dcc29c070220503eb"
+version = "0.1.16"
+source = "git+https://github.com/raoulstrackx/getrandom.git?branch=raoul/patch_v0_1_16#5126d3c41d0c03f896256b8cb6dc736f2280833c"
 dependencies = [
- "cfg-if 0.1.10",
- "libc",
- "wasi 0.9.0+wasi-snapshot-preview1",
-]
-
-[[package]]
-name = "getrandom"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ee8025cf36f917e6a52cce185b7c7177689b838b7ec138364e50cc2277a56cf4"
-dependencies = [
- "cfg-if 0.1.10",
+ "cfg-if 1.0.0",
  "libc",
  "wasi 0.9.0+wasi-snapshot-preview1",
 ]
@@ -1456,7 +1445,7 @@ dependencies = [
 [[package]]
 name = "getrandom"
 version = "0.2.4"
-source = "git+https://github.com/raoulstrackx/getrandom.git?branch=raoul/fortanixvme_target#4aef74c84bcc90e7774ea43586ce47d4fe90c588"
+source = "git+https://github.com/raoulstrackx/getrandom.git?branch=raoul/fortanixvme_target#810e40fb442481dd4f58b987fd564af4ecfc8439"
 dependencies = [
  "cfg-if 1.0.0",
  "compiler_builtins",
@@ -1556,8 +1545,8 @@ dependencies = [
 
 [[package]]
 name = "half"
-version = "1.7.1"
-source = "git+https://github.com/raoulstrackx/half-rs.git?branch=raoul/stdlib#a3297e47be330f8381f77e43c9a5ec932aa15ebf"
+version = "1.2.1"
+source = "git+https://github.com/raoulstrackx/half-rs.git?branch=raoul/patch_0.2.1#cd3067bf965fff5ba4103854cebc6ff32e8fdaf8"
 dependencies = [
  "compiler_builtins",
  "rustc-std-workspace-alloc",
@@ -1952,8 +1941,8 @@ checksum = "830d08ce1d1d941e6b30645f1a0eb5643013d835ce3779a5fc208261dbe10f55"
 
 [[package]]
 name = "libc"
-version = "0.2.104"
-source = "git+https://github.com/fortanix/libc.git?branch=fortanixvme#92233130f38b15b6217cab2669355129400fdcb7"
+version = "0.2.107"
+source = "git+https://github.com/raoulstrackx/libc.git?branch=raoul/fortanixvme_rebase_106#9e2a7cbc0500b6ad8c0ba6751af4aa829b2411ec"
 dependencies = [
  "rustc-std-workspace-core",
 ]
@@ -2310,7 +2299,7 @@ dependencies = [
  "colored",
  "compiletest_rs 0.7.0",
  "env_logger 0.8.1",
- "getrandom 0.2.0",
+ "getrandom 0.2.4",
  "hex 0.4.2",
  "libc",
  "log",
@@ -2892,7 +2881,7 @@ version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6a6b1679d49b24bbfe0c803429aa1874472f50d9b363131f0e89fc356b544d03"
 dependencies = [
- "getrandom 0.1.14",
+ "getrandom 0.1.16",
  "libc",
  "rand_chacha 0.2.2",
  "rand_core 0.5.1",
@@ -2938,7 +2927,7 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "90bde5296fc891b0cef12a6d03ddccc162ce7b2aff54160af9338f8d40df6d19"
 dependencies = [
- "getrandom 0.1.14",
+ "getrandom 0.1.16",
 ]
 
 [[package]]
@@ -2947,7 +2936,7 @@ version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "34cf66eb183df1c5876e2dcf6b13d57340741e8dc255b48e40a26de954d06ae7"
 dependencies = [
- "getrandom 0.2.0",
+ "getrandom 0.2.4",
 ]
 
 [[package]]
@@ -3035,7 +3024,7 @@ version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "528532f3d801c87aec9def2add9ca802fe569e44a544afe633765267840abe64"
 dependencies = [
- "getrandom 0.2.0",
+ "getrandom 0.2.4",
  "redox_syscall",
 ]
 
@@ -4725,8 +4714,8 @@ dependencies = [
 
 [[package]]
 name = "serde"
-version = "1.0.131"
-source = "git+https://github.com/raoulstrackx/serde.git?branch=raoul/stdlib#734d1adff25f5f2887e1212648cfb10581524962"
+version = "1.0.130"
+source = "git+https://github.com/raoulstrackx/serde.git?branch=raoul/stdlib#558d319137dc642c4e0ceb880bbd176f443f8502"
 dependencies = [
  "compiler_builtins",
  "rustc-std-workspace-alloc",
@@ -4737,13 +4726,13 @@ dependencies = [
 [[package]]
 name = "serde_cbor"
 version = "0.11.3"
-source = "git+https://github.com/raoulstrackx/cbor.git?branch=raoul/stdlib#77cb938b948f6f48f409196d9fe95ba4ae1a8aa7"
+source = "git+https://github.com/raoulstrackx/cbor.git?branch=raoul/stdlib#81ca50c57d5585a9b21d9c88d46cd44d3c60c982"
 dependencies = [
  "compiler_builtins",
  "half",
  "rustc-std-workspace-alloc",
  "rustc-std-workspace-core",
- "serde 1.0.131",
+ "serde 1.0.130",
 ]
 
 [[package]]
@@ -4760,7 +4749,7 @@ dependencies = [
 [[package]]
 name = "serde_derive"
 version = "1.0.130"
-source = "git+https://github.com/raoulstrackx/serde.git?branch=raoul/stdlib#734d1adff25f5f2887e1212648cfb10581524962"
+source = "git+https://github.com/raoulstrackx/serde.git?branch=raoul/stdlib#558d319137dc642c4e0ceb880bbd176f443f8502"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4952,7 +4941,7 @@ dependencies = [
  "profiler_builtins",
  "rand 0.7.3",
  "rustc-demangle",
- "serde 1.0.131",
+ "serde 1.0.130",
  "serde_cbor",
  "std_detect",
  "unwind",
@@ -4964,7 +4953,7 @@ dependencies = [
 name = "std_detect"
 version = "0.1.5"
 dependencies = [
- "cfg-if 0.1.10",
+ "cfg-if 1.0.0",
  "compiler_builtins",
  "libc",
  "rustc-std-workspace-alloc",
@@ -5633,7 +5622,7 @@ checksum = "5fecdca9a5291cc2b8dcf7dc02453fee791a280f3743cb0905f8822ae463b3fe"
 [[package]]
 name = "vsock"
 version = "0.2.5"
-source = "git+https://github.com/raoulstrackx/vsock-rs.git?branch=raoul/fortanixvme#f59bde92d74c1a35e52f3e2079ebf7122ce4113a"
+source = "git+https://github.com/raoulstrackx/vsock-rs.git?branch=raoul/fortanixvme#e295f1341489b9b84c33c28b7ec239cb9cc95b35"
 dependencies = [
  "compiler_builtins",
  "getrandom 0.2.4",
