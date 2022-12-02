@@ -1,11 +1,13 @@
 #!/bin/bash -ex
 
+cd /tmp
+pushd $(mktemp -d)
 #rm -rf rust
-#git clone https://github.com/raoulstrackx/rust.git
-#cd rust
-#git checkout origin/raoul/vme-toolchain
-#git log -n2
-#git submodule update --init --recursive
+git clone https://github.com/raoulstrackx/rust.git
+cd rust
+git checkout origin/raoul/vme-toolchain
+git log -n2
+git submodule update --init --recursive
 
 ./src/ci/docker/run.sh dist-x86_64-vme --dev
 #/scripts/install-fortanixvme-toolchain.sh
