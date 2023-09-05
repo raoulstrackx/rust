@@ -5086,7 +5086,6 @@ version = "0.0.0"
 dependencies = [
  "core",
  "getopts",
- "libc 0.2.138",
  "panic_abort",
  "panic_unwind",
  "std",
