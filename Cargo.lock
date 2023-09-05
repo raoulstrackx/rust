@@ -1985,9 +1985,6 @@ checksum = "830d08ce1d1d941e6b30645f1a0eb5643013d835ce3779a5fc208261dbe10f55"
 name = "libc"
 version = "0.2.138"
 source = "git+https://github.com/fortanix/libc.git?branch=fortanixvme#c62c6451c40a47c8bd25a857450a4c2a249b38f4"
-dependencies = [
- "rustc-std-workspace-core",
-]
 
 [[package]]
 name = "libc"
@@ -5583,7 +5580,7 @@ dependencies = [
  "cfg-if 1.0.0",
  "compiler_builtins",
  "core",
- "libc 0.2.138",
+ "libc 0.2.147",
 ]
 
 [[package]]
