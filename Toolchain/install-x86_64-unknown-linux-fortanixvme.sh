@@ -79,8 +79,8 @@ else
 
     source $HOME/.cargo/env
     # force use of older cargo that doesn't add unknown flags when it calls rustc
-    cp build/x86_64-unknown-linux-gnu/stage1-tools-bin/cargo build/x86_64-unknown-linux-gnu/stage1/bin/
-    rustup toolchain link mybuild build/x86_64-unknown-linux-gnu/stage1
+    #cp build/x86_64-unknown-linux-gnu/stage1-tools-bin/cargo build/x86_64-unknown-linux-gnu/stage1/bin/
+    rustup toolchain link mybuild build/x86_64-unknown-linux-gnu/stage2
     cd /tmp
     cargo +mybuild new app
     cd app
