@@ -17,7 +17,7 @@ doc = false
 core = { path = "../core" }
 # original libc:
 # libc = { version = "0.2.79", features = ['rustc-dep-of-std'], default-features = false }
-libc = { git = "https://github.com/fortanix/libc.git", branch = "fortanixvme-2023-05-07-alpha", features = ['rustc-dep-of-std'], default-features = false }
+libc = { git = "https://github.com/fortanix/libc.git", branch = "fortanixvme", features = ['rustc-dep-of-std'], default-features = false }
 # libchack = { git = "https://github.com/fortanix/libc.git", branch = "fortanixvme", features = ['rustc-dep-of-std'], default-features = false, package = "libc" }
 compiler_builtins = "0.1.0"
 cfg-if = "1.0"
