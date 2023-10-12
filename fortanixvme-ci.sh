@@ -1,5 +1,5 @@
 #!/bin/bash -ex
-RUST_BRANCH=fortanixvme-2023-05-07-alpha
+RUST_BRANCH=raoul/gh-514-use_patch_section_for_dependencies
 RUST_SGX_BRANCH=fortanixvme-2023-05-07-alpha
 MODE=test
 WORKDIR=~/CI
@@ -63,7 +63,7 @@ if [ -d "./rust" ]; then
     git submodule foreach --recursive git fetch --depth=2147483647 origin '+refs/heads/*:refs/remotes/origin/*'
     popd
 else
-    git clone https://github.com/fortanix/rust.git -b ${RUST_BRANCH}
+    git clone https://github.com/raoulstrackx/rust.git -b ${RUST_BRANCH}
     pushd rust
     git submodule update --init --recursive
     popd
