@@ -1,8 +1,49 @@
 #!/bin/bash -ex
-RUST_BRANCH=raoul/gh-514-use_patch_section_for_dependencies
+
+usage() {
+    echo "CI script for the fortanixvme target"
+    echo "Option:"
+    echo "   --rust-branch=<branch-name>:     The branch name of the rust repository to build"
+    echo "   --rust-sgx-branch=<branch-name>: The branch name of the rust-sgx repository to build"
+    echo "   --mode=<test|build>:             The build mode: building the toolchain (\"build\"), or running the tests (\"test\")"
+    echo "   --simulate:                      Run the test/build in a simulator instead of on real hardware"
+}
+
+RUST_BRANCH=fortanixvme-2023-05-07-alpha
 RUST_SGX_BRANCH=fortanixvme-2023-05-07-alpha
 MODE=test
 WORKDIR=~/CI
+SIMULATE="false"
+
+while [ "$1" != "" ]; do
+    case "$1" in
+        --rust-branch=*)
+            RUST_BRANCH="${1#"--rust-branch="}"
+	    shift
+            ;;
+        --rust-sgx-branch=*)
+            RUST_SGX_BRANCH="${1#"--rust-sgx-branch="}"
+	    shift
+            ;;
+        --mode=*)
+            MODE="${1#"--mode="}"
+	    shift
+            ;;
+        --simulate)
+            SIMULATE="true"
+            shift
+            ;;
+        *)
+            usage
+            echo "Unrecognized argument \"$1\""
+            exit 1
+    esac
+done
+
+echo "RUST_BRANCH: ${RUST_BRANCH}"
+echo "RUST_SGX_BRANCH: ${RUST_SGX_BRANCH}"
+echo "MODE: ${MODE}"
+echo "SIMULATE: ${SIMULATE}"
 
 if [ ! -d "${WORKDIR}" ]; then
     WORKDIR=$(mktemp -d /tmp/fortanixvme-ci-XXX)
@@ -48,7 +89,12 @@ ln -fs ${WORKDIR}/rust-sgx/target/debug/ftxvme-runner-cargo ~/.cargo/bin/ftxvme-
 # Specify cargo runner for fortanixvme target
 touch ~/.cargo/config
 sed -i '/ftxvme/d;/fortanixvme/d' ~/.cargo/config
-echo >> ~/.cargo/config -e '[target.x86_64-unknown-linux-fortanixvme]\nrunner = ["ftxvme-runner-cargo", "--verbose"]'
+if [ "${SIMULATE}" == "true" ]; then
+    runner='["ftxvme-runner-cargo", "--verbose", "--simulate"]'
+else
+    runner='["ftxvme-runner-cargo", "--verbose"]'
+fi
+echo >> ~/.cargo/config -e "[target.x86_64-unknown-linux-fortanixvme]\n${runner}"
 
 echo 'Fetching Rust compiler'
 if [ -d "./rust" ]; then
