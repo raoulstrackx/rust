@@ -28,6 +28,13 @@ IMAGE_BASE:
 .Lxsave_mxcsr:
     .short 0x1fbf
 
+.org .Lxsave_clear+512
+.Lxsave_header:
+    .int 0, 0 /*  XSTATE_BV */
+    .int 0, 0 /*  XCOMP_BV */
+    .org .+48 /*  reserved bits */
+    .space 0x3000, 0
+
 /*  We can store a bunch of data in the gap between MXCSR and the XSAVE header */
 
 /*  The following symbols point at read-only data that will be filled in by the */
@@ -68,12 +75,6 @@ IMAGE_BASE:
     globvar EH_FRM_OFFSET 8
     /*  The size in bytes of enclave .eh_frame section */
     globvar EH_FRM_LEN 8
-
-.org .Lxsave_clear+512
-.Lxsave_header:
-    .int 0, 0 /*  XSTATE_BV */
-    .int 0, 0 /*  XCOMP_BV */
-    .org .+48 /*  reserved bits */
 
 .data
 .Laborted:
